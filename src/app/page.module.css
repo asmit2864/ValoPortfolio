@@ -1,0 +1,140 @@
+.homeContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-right: 65px; /* Space for the 45px social sidebar + some gap */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none; /* Allows picking up events underneath if any */
+}
+
+.rightCards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 320px;
+  /* Shift slightly up to center align better with the screenshot */
+  transform: translateY(-20px);
+  pointer-events: auto; /* Re-enable pointer events for cards */
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover {
+  transform: scale(1.02);
+  border-color: var(--valo-light);
+}
+
+.featuredCard {
+  height: 380px;
+  /* Placeholder gradient matching the Lotus skin */
+  background: linear-gradient(135deg, rgba(230,130,170,0.8), rgba(60,20,40,0.9)), url('https://placeholder.com/featured');
+  background-size: cover;
+  background-position: center;
+}
+
+.vctCard {
+  height: 140px;
+  background: linear-gradient(135deg, #e30a2f 0%, #70021c 100%);
+  border-color: transparent;
+  justify-content: flex-end; /* Push text to bottom */
+}
+
+.cardInfo {
+  padding: 15px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+}
+
+.cardTitle {
+  font-family: var(--font-oswald);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--valo-light);
+  letter-spacing: 1px;
+}
+
+.cardSub {
+  font-family: var(--font-inter);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--valo-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.cardInfoVct {
+  padding: 15px;
+}
+
+.vctDesc {
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--valo-light);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+.externalLink {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.4);
+}
+
+.dotActive {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #00f0ff; /* The active dot on VCT card is cyan in the screenshot */
+  box-shadow: 0 0 5px #00f0ff;
+}
+
+.patchNotesBtn {
+  width: 100%;
+  height: 45px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.patchNotesBtn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.5);
+}

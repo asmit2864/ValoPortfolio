@@ -1,0 +1,602 @@
+.skillsPage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('/bg.png') no-repeat center center / cover;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #ece8e1;
+  font-family: var(--font-inter), sans-serif;
+  padding-right: 41px; /* Offset to center content based on the remaining space minus the right sidebar */
+}
+
+/* TOP LEFT BACK BUTTON */
+.topLeftBack {
+  position: absolute;
+  top: 10px; /* Really tucked into corner */
+  left: 10px; /* Really tucked into corner */
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Less space between BACK and the icon */
+  text-decoration: none;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.backImage {
+  width: 20px; /* Even smaller */
+  height: 20px;
+  object-fit: contain;
+  transition: all 0.2s ease;
+  filter: grayscale(100%) invert(0.4) brightness(1.2); /* Flat grey tone when unhovered */
+}
+
+.topLeftBack:hover .backImage {
+  filter: grayscale(0%) invert(0) brightness(1); /* Restore original image colors (Teal) */
+}
+
+.backTextWrap {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.95rem; /* Reduced size */
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+
+.backWord {
+  color: #ece8e1;
+  transition: color 0.2s ease;
+}
+
+.topLeftBack:hover .backWord {
+  color: #1cebb9; /* Valorant Teal color */
+}
+
+.skillsWord {
+  color: #ece8e1;
+}
+
+.backHighlight {
+  color: #8c8c8c; /* Grey in color as requested */
+  margin: 0 6px;
+}
+
+/* CENTER TOP NAV DIV */
+.centerNavDiv {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 20.5px);
+  transform: translateX(-50%);
+  width: fit-content;
+  min-width: 32%;
+  height: 40px;
+  background-color: rgba(15, 25, 35, 0.9); /* Dark navy blue Valorant brand color */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 100;
+  /* Slanted edges (Trapezoid hanging from top) */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 40px 100%);
+}
+
+.iconGroup {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.centerPlayWrapper {
+  background-color: #ff4655; /* Valorant Red */
+  height: 40px; /* match nav container */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 80px; /* Increased from 40px for more width */
+  /* Slanted edges (Trapezoid hanging from top) matching the outer container */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 30px 100%);
+}
+
+.centerNavIcon {
+  color: #8c8c8c;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.centerNavIcon:hover {
+  color: #ece8e1;
+}
+
+.centerPlayBtn {
+  color: #ece8e1;
+  font-family: var(--font-bebas), sans-serif;
+  font-size: 2rem; /* Bebas looks slightly smaller, so bumped up from 1.8rem */
+  font-weight: 400;
+  letter-spacing: 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px; /* Bebas Neue specific center adjustment */
+}
+
+.centerPlayBtn:active {
+  transform: scale(0.95);
+}
+
+/* TOP MOST BAR (Nacigation Icons) */
+.topGlobalNav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 40px;
+  gap: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  height: 60px;
+}
+
+.backBtn {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ece8e1;
+  cursor: pointer;
+  background: none;
+  border: none;
+  margin-right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.backBtn:hover {
+  color: #ff4655;
+}
+
+.navIcons {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.navIconLink {
+  color: #8c8c8c;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.navIconLink:hover {
+  color: #ece8e1;
+}
+
+.navIconLink.activeNav {
+  color: #ece8e1;
+}
+
+.navIconLink.activeNav::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #ff4655;
+}
+
+
+/* TOP CATEGORY NAV (UNRATED, COMPETITIVE -> Categories) */
+.categoryNav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 45px auto 0 auto; /* Placed even closer to top nav */
+  gap: 35px;
+  z-index: 40;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.categoryBtn {
+  background: none;
+  border: none;
+  color: #c8c8c8;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  padding: 8px 0 4px 0;
+  position: relative;
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px; /* Pull the active border down to cover the continuous nav line */
+}
+
+.categoryBtn:hover {
+  color: #ece8e1;
+}
+
+.categoryBtn.activeCat {
+  color: #1cebb9; /* Matching the Teal from the image */
+  border-bottom: 2px solid #1cebb9;
+}
+
+/* CENTER CARDS AREA */
+.cardsContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 0 40px;
+  margin-top: 20px;
+  z-index: 20;
+}
+
+.playerCard {
+  width: 220px;
+  height: 480px;
+  background-color: rgba(20, 20, 20, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(var(--y-offset, 0px));
+}
+
+.playerCard.filled {
+  border-color: transparent; /* Assuming frame.png has the border */
+  height: 520px;
+  background-color: transparent;
+  transform: translateY(calc(var(--y-offset, 0px) - 20px));
+}
+
+
+
+.cardFrame {
+  position: absolute;
+  top: -12px;
+  left: -11px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cardRankImage {
+  position: absolute;
+  bottom: 25px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.cardCharacter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 4;
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+.playerCard.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  background-color: rgba(20, 20, 20, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  /* Mask fading effectively diffuses the bottom half out to transparency */
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.emptyPlus {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 2.5rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 50;
+}
+
+/* --- Card Content styling for Filled Card --- */
+
+/* Background gradient wrapper */
+.cardBanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  border-bottom: 4px solid transparent; /* Colored inline */
+  transition: all 0.3s ease;
+}
+
+/* Agent Icon styling */
+.cardAgentIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9rem;
+  opacity: 0.7;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+
+/* Hover effects for the whole player card */
+.playerCard.filled:hover .cardAgentIcon {
+  transform: translate(-50%, -60%) scale(1.15); /* Move up and grow like Agent */
+  opacity: 1;
+}
+
+.playerCard.filled:hover .cardBanner {
+  filter: brightness(1.3);
+}
+
+/* Level Text styling (removed octagon) */
+.cardLevelText {
+  position: absolute;
+  top: -7.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #ece8e1; /* White to be legible up top */
+  text-transform: uppercase;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+
+
+.cardName {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: #ece8e1;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* Skill name overlaid on the yellow bar in frame.png */
+/* Adjust `top` to move text up/down onto the yellow bar */
+.cardNameBar {
+  position: absolute;
+  top: 58%;
+  left: -11px;
+  width: calc(100% + 24px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1a1a2e;
+  text-transform: uppercase;
+  text-shadow: none;
+  pointer-events: none;
+  padding: 4px 0 2px 0;
+}
+
+
+/* BOTTOM ACTION AREA */
+.bottomActionArea {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  z-index: 30;
+  width: 100%;
+}
+
+/* The Left small button */
+.practiceBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ece8e1;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  padding: 0 20px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  height: 34px;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  position: relative;
+  gap: 4px;
+}
+
+.practiceIcon {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.practiceBtn::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  width: 30px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.practiceBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ece8e1;
+}
+
+/* VIEW PROJECTS BUTTON (Valorant Style) */
+.valoButtonWrapper {
+  width: 240px;
+  height: 48px;
+  padding: 4px;
+  box-sizing: content-box;
+  font-family: var(--font-bebas), sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #ece8e1;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  margin: 10px 0;
+  display: block; /* Required for Link tag styling */
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.valoButtonWrapper:active {
+  transform: scale(0.98);
+}
+
+.valoButtonWrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 0 0 1px inset rgba(255, 255, 255, 0.2);
+  -webkit-mask: linear-gradient(to bottom, black calc(50% - 4px), transparent calc(50% - 4px), transparent calc(50% + 4px), black calc(50% + 4px));
+  mask: linear-gradient(to bottom, black calc(50% - 4px), transparent calc(50% - 4px), transparent calc(50% + 4px), black calc(50% + 4px));
+  pointer-events: none;
+}
+
+.valoBtnP {
+  margin: 0;
+  height: 48px;
+  line-height: 54px;
+  box-sizing: border-box;
+  z-index: 1;
+  left: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.valoBtnBase {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  border: 1px solid transparent;
+}
+
+.valoBtnBase::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  left: -1px;
+  top: -1px;
+  background: #0f1923;
+  position: absolute;
+}
+
+.valoBtnBg {
+  left: -5%;
+  position: absolute;
+  background: #ff4655;
+  width: 110%;
+  height: 100%;
+  z-index: 3;
+  transform: skewX(-10deg);
+}
+
+.valoBtnText {
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px; /* Bebas Neue specific center adjustment */
+}
+
+/* The Right Small Button (Leave Party styled) */
+.leavePartyBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ece8e1;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  padding: 0 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 34px;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  position: relative;
+}
+
+.leavePartyBtn::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 30px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.leavePartyBtn:hover {
+  background: rgba(255, 70, 85, 0.1);
+  border-color: #ff4655;
+}

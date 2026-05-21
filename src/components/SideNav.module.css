@@ -1,0 +1,87 @@
+.sideNav {
+  position: absolute;
+  left: 3%;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logoBlock {
+  position: absolute;
+  top: 40px;
+  left: 30px;
+}
+
+.vLogo {
+  font-family: var(--font-oswald);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--valo-light);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.actInfo {
+  font-family: var(--font-inter);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--valo-light);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-oswald);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--valo-light);
+  cursor: pointer;
+  line-height: 1;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+}
+
+.navItem a {
+  padding: 5px 0;
+  display: block;
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.navItem:hover a {
+  transform: translateX(10px);
+}
+
+/* The big red PROJECTS CTA */
+.playItem {
+  color: var(--valo-red);
+  font-size: 5rem;
+}
+
+.bullet {
+  width: 8px;
+  height: 8px;
+  background-color: var(--valo-light);
+  transform: rotate(45deg);
+  margin-right: 25px;
+  opacity: 1;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 5px var(--valo-light);
+}
+
+.navItem:hover .bullet {
+  box-shadow: 0 0 10px var(--valo-light);
+}
